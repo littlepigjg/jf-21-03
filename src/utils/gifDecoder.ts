@@ -55,6 +55,7 @@ export async function decodeGif(file: File): Promise<Frame[]> {
       width,
       height,
       disposalMethod: frame.disposalType,
+      layers: [],
     });
   }
 

@@ -92,6 +92,7 @@ export default function ImportDialog({ open, onClose }: ImportDialogProps) {
             width: imageData.width,
             height: imageData.height,
             disposalMethod: 2,
+            layers: [],
           });
           setProgress(Math.round(((i + 1) / fileArray.length) * 100));
           URL.revokeObjectURL(img.src);

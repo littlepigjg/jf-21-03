@@ -123,6 +123,7 @@ export async function extractFramesFromVideo(
             width: canvas.width,
             height: canvas.height,
             disposalMethod: 2,
+            layers: [],
           });
 
           currentIndex++;

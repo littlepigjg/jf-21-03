@@ -1,3 +1,45 @@
+export type BlendMode =
+  | 'normal'
+  | 'multiply'
+  | 'screen'
+  | 'overlay'
+  | 'darken'
+  | 'lighten'
+  | 'color-dodge'
+  | 'color-burn'
+  | 'hard-light'
+  | 'soft-light'
+  | 'difference'
+  | 'exclusion';
+
+export const BLEND_MODES: { mode: BlendMode; label: string }[] = [
+  { mode: 'normal', label: '正常' },
+  { mode: 'multiply', label: '正片叠底' },
+  { mode: 'screen', label: '滤色' },
+  { mode: 'overlay', label: '叠加' },
+  { mode: 'darken', label: '变暗' },
+  { mode: 'lighten', label: '变亮' },
+  { mode: 'color-dodge', label: '颜色减淡' },
+  { mode: 'color-burn', label: '颜色加深' },
+  { mode: 'hard-light', label: '强光' },
+  { mode: 'soft-light', label: '柔光' },
+  { mode: 'difference', label: '差值' },
+  { mode: 'exclusion', label: '排除' },
+];
+
+export interface Layer {
+  id: string;
+  name: string;
+  imageData: ImageData;
+  opacity: number;
+  blendMode: BlendMode;
+  visible: boolean;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface Frame {
   id: string;
   imageData: ImageData;
@@ -5,6 +47,7 @@ export interface Frame {
   width: number;
   height: number;
   disposalMethod: number;
+  layers: Layer[];
 }
 
 export interface Caption {

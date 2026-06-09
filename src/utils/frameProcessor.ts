@@ -1,5 +1,6 @@
 import type { Frame, Caption, CropConfig } from '@/types';
 import { cloneImageData, cropImageData, resizeImageData } from './imageUtils';
+import { globalBlendEngine } from './layerBlendEngine';
 
 export function renderCaptionOnImageData(
   imageData: ImageData,
@@ -38,6 +39,13 @@ export function renderCaptionOnImageData(
   return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
+export function renderFrameWithLayers(frame: Frame): ImageData {
+  if (!frame.layers || frame.layers.length === 0) {
+    return cloneImageData(frame.imageData);
+  }
+  return globalBlendEngine.renderLayers(frame.layers, frame.width, frame.height);
+}
+
 export function processFrame(
   frame: Frame,
   captions: Caption[],
@@ -46,7 +54,7 @@ export function processFrame(
   exportWidth?: number,
   exportHeight?: number
 ): ImageData {
-  let result = cloneImageData(frame.imageData);
+  let result = renderFrameWithLayers(frame);
 
   result = renderCaptionOnImageData(result, captions, frameIndex);
 
@@ -68,6 +76,7 @@ export function processAllFrames(
   exportWidth?: number,
   exportHeight?: number
 ): { imageData: ImageData; delay: number }[] {
+  globalBlendEngine.markAllDirty();
   return frames.map((frame, index) => ({
     imageData: processFrame(frame, captions, index, crop, exportWidth, exportHeight),
     delay: frame.delay,
